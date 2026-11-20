@@ -207,7 +207,7 @@
             background-color: #fff; 
             cursor: pointer;
         }
-        #nihongo, #niponjin {
+        #nihongo, #niponjin, #outputdiv {
             position: absolute;
             left: 5%;
             width: 400px;
@@ -217,37 +217,28 @@
             text-shadow: -1.5px 0 black, 0 1.5px black, 1.5px 0 black, 0 -1.5px black;
         }
         #nihongo{
-            top: calc(50% + 90px);
+            top: calc(30% + 90px);
         }
         #niponjin {
-            top: calc(55% + 90px);
+            top: calc(40% + 90px);
         }
-        .text-bubble {
-            /* Core structural shape */
-            position: relative;
-            display: inline-block;
-            border-radius: 18px;
-            
-            /* Background colors */
-            background-color: #007aff;
-            
-            /* Essential spacing so text doesn't hit the curved edges */
-            padding: 10px 16px; 
-            }
-
-            /* The Bubble Tail */
-            .text-bubble::after {
-            content: "";
-            position: absolute;
-            
-            /* Anchor to the bottom-left edge */
-            bottom: -8px;
-            left: 15px;
-            
-            /* Creates the triangle shape using borders */
-            border-width: 8px 8px 0;
-            border-style: solid;
-            border-color: #007aff transparent;
+        #outputdiv{
+            top: calc(60% + 90px);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #art-credit {
+            display: none;
+            position: fixed;
+            bottom: 12px;
+            right: 16px;
+            width: 33.33vw; /* Matches your right-third artwork column */
+            text-align: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.6); /* Subtle dark text that blends with powderblue */
+            pointer-events: none; /* Prevents the text from blocking clicks */
         }
     </style>
     <head>
@@ -263,14 +254,14 @@
         <br>
         <div class="container">        
         <div class="image-container">
-            <a href="https://maattthhhh.github.io/Tracking-ISS/tracking_iss.html"><img id="myImage" src="pikachu.gif" style="width:400px; height: 400px"></a>
+            <a href="https://maattthhhh.pythonanywhere.com/"><img id="myImage" src="pikachu.gif" style="width:400px; height: 400px"></a>
         </div>
         <div id="sizeSelector" hidden class="selectyourversion">
             <button id="prevSize">Silver</button>
             <button id="presSize">Crystal</button>
             <button id="nextSize">Gold</button>
         </div>
-        <button id="dropdownButton" onclick="toggleDropdown()" class="dropdown-button">Pokemon List</button>
+        <!--<button id="dropdownButton" onclick="toggleDropdown()" class="dropdown-button">Pokemon List</button>
             <div id="dropdownContent" class="dropdown-content">
                 <table id="data-table">
                     <thead>
@@ -282,14 +273,13 @@
                     <tbody>
                     </tbody>
                 </table>
-            </div>
-        </div>
+            </div>-->
         <div id="pokemonInfo"></div>
-        </div>
         <br>
         <p id="nihongo"></p>
         <br>
         <p id="niponjin"></p>
+        <div id="outputdiv"></div>
         <button onclick="gary()" class="vastolorde">Generate Random Pokémon!</button>
         <script>
             let intervalId;
@@ -450,6 +440,24 @@
 
                 return romaji;
             }
+            async function versatile() {
+                const outputDiv = document.getElementById("outputdiv");
+                const alpha = await fetch("https://pokeapi.co/api/v2/pokemon/" + myPokemon);
+                outputDiv.innerHTML = "";
+                    if (alpha.status == 200) {
+                        const bravo = await alpha.json();
+                        const charlie = myPokemon.charAt(0).toUpperCase() + myPokemon.slice(1);
+                        let delta = charlie + "'s abilities are: "
+                        bravo.abilities.forEach(ability => {
+                            delta += `<span>${ability.ability.name}</span>`;
+                        })
+                        outputDiv.innerHTML = delta;
+                    }
+                    else {
+                        outputDiv.innerHTML = "Pokémon not found.";
+                    }
+            }
+            versatile();
             async function getPokemon() {
                 const req = await fetch(
                     "https://pokeapi.co/api/v2/pokemon/" + myPokemon
@@ -470,7 +478,19 @@
                         document.getElementById("niponjin").innerHTML = `Romaji: ${finalRomaji.charAt(0).toUpperCase() + finalRomaji.slice(1)}`
                     }
                     document.getElementById("nihongo").innerHTML = japanese ? `Japanese Name: ${japanese.name}` : "Japanese name not found";
-            }}
+                    const artworkUrl = ash.sprites.other["official-artwork"].front_default;
+                    const body = document.getElementById("sugimori");
+                    if (artworkUrl) {
+                        body.style.backgroundImage = `url('${artworkUrl}')`;
+                        body.style.backgroundRepeat = "no-repeat";
+                        body.style.backgroundAttachment = "fixed";
+                        body.style.backgroundPosition = "right center";
+                        body.style.backgroundSize = "33.33vw auto";
+                        const credit = document.getElementById("art-credit");
+                        if (credit) {
+                            credit.style.display = "block";
+                        }
+                }}}
             getPokemon();
             }
         </script>
@@ -525,5 +545,9 @@
                 }
             }
         </script>
-    <body style="background-color:powderblue;">
+    <body style="background-color:powderblue;" id="sugimori">
+    <footer id="art-credit">
+        Artwork by Ken Sugimori &bull; &copy; Pokémon / Nintendo
+    </footer>        
+    </body>
 </html>
