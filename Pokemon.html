@@ -240,6 +240,64 @@
             color: rgba(0, 0, 0, 0.6); /* Subtle dark text that blends with powderblue */
             pointer-events: none; /* Prevents the text from blocking clicks */
         }
+        .nasa-download-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+
+            width: 50px;
+            height: 50px;
+
+            border: none;
+            border-radius: 50px;
+
+            background-color: #212121;
+            color: white;
+
+            cursor: pointer;
+            overflow: hidden;
+
+            transition: width 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .nasa-download-btn .sign {
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nasa-download-btn .text {
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .nasa-download-btn:hover {
+            width: 145px;
+            border-radius: 50px;
+        }
+
+        .nasa-download-btn:hover .text {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .nasa-download-btn {
+                top: 15px;
+                left: 15px;
+            }
+        }
     </style>
     <head>
         <meta charset="UTF-8">
@@ -490,7 +548,34 @@
                         if (credit) {
                             credit.style.display = "block";
                         }
-                }}}
+                }
+                const downloadButton = document.getElementById("downloadNASA");
+                downloadButton.onclick = async function() {
+                try {
+                    const response = await fetch(artworkUrl);
+
+                    if (!response.ok) {
+                        throw new Error("Failed to retrieve Pokemon image");
+                    }
+
+                    const blob = await response.blob();
+
+                    const filename = `${myPokemon}.jpg`;
+                    const downloadURL = URL.createObjectURL(blob);
+
+                    const link = document.createElement("a");
+                    link.href = downloadURL;
+                    link.download = filename;
+                    link.click();
+
+                    URL.revokeObjectURL(downloadURL);
+
+                } catch (error) {
+                    console.error("Image download failed:", error);
+                    alert("Unable to download NASA image. Check the browser console.");
+                }
+            };
+            }}
             getPokemon();
             }
         </script>
@@ -548,6 +633,20 @@
     <body style="background-color:powderblue;" id="sugimori">
     <footer id="art-credit">
         Artwork by Ken Sugimori &bull; &copy; Pokémon / Nintendo
-    </footer>        
+    </footer>
+    <button id="downloadNASA" class="nasa-download-btn" type="button">
+    <div class="sign">
+        <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            height="20"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <path d="M5 20h14v-2H5v2zm7-18v11l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V2z"/>
+        </svg>
+    </div>
+    <div class="text">Download</div>
+</button>
     </body>
 </html>
