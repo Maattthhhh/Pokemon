@@ -1,16 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="icon" type="image/jpg" sizes="16x16" href="pokeball.jpg">
     <script src="pokemon_dictionary.js"></script>
-
     <title>Pokémon!</title>
-
     <style>
         @font-face {
             font-family: 'Pokemon Solid';
@@ -128,9 +124,21 @@
             transform: translate(2px, 2px);
         }
 
-        @media (min-width: 768px) {
-            .vastolorde {
-                padding: 12px 50px;
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 10px;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
             }
         }
 
@@ -395,8 +403,132 @@
         .pokemon-card-back p {
             font-size: 16px;
             line-height: 1.5;
-            letter-spacing: normal;
-            font-family: 'Pokemon Solid', sans-serif;
+            letter-spacing: 10px;
+            font-family: 'Pokemon Hollow', sans-serif;
+        }
+
+        /* Mobile layout */
+        @media (max-width: 600px) {
+            body {
+                margin: 0;
+                padding: 10px;
+                overflow-x: hidden;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .letter {
+                font-size: 42px;
+                -webkit-text-stroke: 2px #2a75bb;
+                text-shadow:
+                    2px 2px 0 #1d2c5e,
+                    -2px 2px 0 #1d2c5e,
+                    2px -2px 0 #1d2c5e,
+                    -2px -2px 0 #1d2c5e;
+            }
+
+            #bach {
+                width: 65px;
+                height: 65px;
+                margin-right: 8px;
+            }
+
+            .container {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 0;
+            }
+
+            #myImage {
+                width: min(80vw, 320px);
+                height: auto;
+                aspect-ratio: 1 / 1;
+                object-fit: contain;
+            }
+
+            .selectyourversion {
+                position: static;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 12px auto;
+                gap: 8px;
+            }
+
+            .selectyourversion button {
+                padding: 9px 14px;
+            }
+
+            #pokemonInfo {
+                display: block;
+                font-size: 21px;
+                letter-spacing: 2px;
+                overflow-wrap: anywhere;
+            }
+
+            .pokemon-card {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: min(80vw, 320px);
+                height: min(80vw, 320px);
+                margin: 18px auto;
+            }
+
+            .pokemon-card-back {
+                padding: 8px;
+                letter-spacing: 1px;
+            }
+
+            .pokemon-card-back p {
+                font-size: 13px;
+                line-height: 1.4;
+                letter-spacing: 1px;
+                overflow-wrap: anywhere;
+            }
+
+            #nihongo,
+            #niponjin,
+            #outputdiv {
+                position: static;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 12px auto;
+                font-size: 16px;
+                letter-spacing: 2px;
+                overflow-wrap: anywhere;
+            }
+
+            #outputdiv {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .vastolorde {
+                max-width: 100%;
+                white-space: normal;
+                letter-spacing: 3px;
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+
+            .nasa-download-btn {
+                top: 10px;
+                left: 10px;
+                z-index: 20;
+            }
+
+            #art-credit {
+                position: static;
+                width: 100%;
+                margin: 12px auto;
+                font-size: 0.7rem;
+            }
         }
     </style>
 </head>
