@@ -53,7 +53,7 @@ const mapping = {
     },
     "14": {
         name: "kakuna",
-        description: "Kakuna is a Bug/Poison type Pokémon introduced in Generation 1. It is known as the Cocoon Pokémon. Cocoon (コクーン) is a direct transliteration of the English word \"cocoon.\""
+        description: "Kakuna is a Bug/Poison type Pokémon introduced in Generation 1. It is known as the Cocoon Pokémon. Kakuna (コクーン) is a direct transliteration of the English word \"cocoon.\""
     },
     "15": {
         name: "beedrill",
@@ -441,15 +441,15 @@ const mapping = {
     },
     "111": {
         name: "rhyhorn",
-        description: "Rhyhorn is a Ground/Rock type Pokémon introduced in Generation 1. It is known as the Spikes Pokémon. Sihorn (サイホーン) combines \"sai\" (rhinoceros) and the English word \"horn.\""
+        description: "Rhyhorn is a Ground/Rock type Pokémon introduced in Generation 1. It is known as the Spikes Pokémon. Sihorn (サイホーン) combines \"sai\" (rhi- from rhinoceros) and the English word \"horn.\""
     },
     "112": {
         name: "rhydon",
-        description: "Rhydon is a Ground/Rock type Pokémon introduced in Generation 1. It is known as the Drill Pokémon. Sidon (サイドン) combines \"sai\" (rhinoceros) and \"-don\" (a common dinosaur suffix)."
+        description: "Rhydon is a Ground/Rock type Pokémon introduced in Generation 1. It is known as the Drill Pokémon. Sidon (サイドン) combines \"sai\" (rhi- from rhinoceros) and \"-don\" (a common dinosaur suffix)."
     },
     "113": {
         name: "chansey",
-        description: "Chansey is a Normal type Pokémon introduced in Generation 1. It is known as the Egg Pokémon. Lucky (ラッキー) is the English word \"lucky.\""
+        description: "Chansey is a Normal type Pokémon introduced in Generation 1. It is known as the Egg Pokémon. Rakkii (ラッキー) is the Japanese pronunciation for the English word \"lucky.\""
     },
     "114": {
         name: "tangela",

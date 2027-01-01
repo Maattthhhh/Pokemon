@@ -39,7 +39,7 @@
 
         h1 {
             display: inline-block;
-            margin: 0 0 5px 0;
+            margin: 4px 4px 0 4px;
             line-height: 1;
             vertical-align: middle;
         }
@@ -58,8 +58,6 @@
             height: 400px;
             max-width: 100%;
             max-height: 100%;
-            box-shadow: #fff 4px 4px 0 0, #000 4px 4px 0 1px;
-            text-shadow: -3px 0 black, 0 3px black, 3px 0 black, 0 -3px black;
         }
 
         #bach:hover {
@@ -231,16 +229,16 @@
             font-family: 'Pokemon Solid', sans-serif;
             position: absolute;
             top: 0;
-            left: 20%;
+            left: 5%;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: stretch;
             gap: 10px;
         }
 
         .selectyourversion button {
             font-family: 'Pokemon Solid', sans-serif;
-            padding: 10px 20px;
+            padding: 8px 15px;
             border: 2px solid #000;
             background-color: #fff;
             cursor: pointer;
@@ -250,7 +248,7 @@
         #niponjin,
         #outputdiv {
             position: absolute;
-            left: 5%;
+            left: 4%;
             width: 400px;
             letter-spacing: 5px;
             font-size: 20px;
@@ -259,15 +257,15 @@
         }
 
         #nihongo {
-            top: calc(30% + 90px);
+            top: calc(10% + 90px);
         }
 
         #niponjin {
-            top: calc(40% + 90px);
+            top: calc(20% + 90px);
         }
 
         #outputdiv {
-            top: calc(60% + 90px);
+            top: calc(40% + 90px);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -553,6 +551,7 @@
             <button id="prevSize">Silver</button>
             <button id="presSize">Crystal</button>
             <button id="nextSize">Gold</button>
+            <button id="newSize">Ruby-Sapphire</button>
         </div>
 
         <div id="pokemonInfo"></div>
@@ -616,9 +615,7 @@
 
     <script>
         let intervalId;
-
         // Katakana to Romaji conversion dictionary
-
         const katakanaToRomaji = {
             'ア': 'a', 'イ': 'i', 'ウ': 'u', 'エ': 'e', 'オ': 'o',
             'カ': 'ka', 'キ': 'ki', 'ク': 'ku', 'ケ': 'ke', 'コ': 'ko',
@@ -832,7 +829,6 @@
                 }
 
                 // Download official artwork
-
                 const downloadButton =
                     document.getElementById("downloadNASA");
 
@@ -856,7 +852,6 @@
                         const downloadURL = URL.createObjectURL(blob);
 
                         const link = document.createElement("a");
-
                         link.href = downloadURL;
                         link.download = filename;
 
@@ -872,7 +867,6 @@
                         alert("Unable to download Pokémon artwork. Check the browser console.");
                     }
                 };
-
             }
             catch (error) {
                 console.error("Pokémon information lookup failed:", error);
@@ -880,7 +874,6 @@
         }
 
         // Generate random Pokémon
-
         function gary() {
 
             if (typeof mapping === "undefined") {
@@ -900,11 +893,13 @@
             const myPokemon = mapping[AD].name;
 
             const digimon = [
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/silver/" + AD + ".png",
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/silver/transparent/" + AD + ".png",
 
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/crystal/" + AD + ".png",
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/crystal/transparent/" + AD + ".png",
 
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/gold/" + AD + ".png"
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ii/gold/transparent/" + AD + ".png",
+
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/ruby-sapphire/" + AD + ".png"
             ];
 
             const avatar =
@@ -963,6 +958,10 @@
             document.getElementById("nextSize").onclick = function() {
                 clearInterval(intervalId);
                 brock.src = digimon[2];
+            };
+            document.getElementById("newSize").onclick = function() {
+                clearInterval(intervalId);
+                brock.src = digimon[3];
             };
         }
 
